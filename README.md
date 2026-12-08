@@ -2,6 +2,8 @@
 
 [Steam 创意工坊 / Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3851035894)
 
+![VoiceIndicators 创意工坊封面 / Steam Workshop cover](WorkshopCover.jpg)
+
 ## 中文
 
 《Worst Class Ever》的客户端语音提示模组。屏幕左侧显示正在说话的其他玩家及其实时音量，实时排名出现时，语音列表会自动避让。
