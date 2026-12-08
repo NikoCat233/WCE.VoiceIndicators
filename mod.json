@@ -1,0 +1,15 @@
+{
+  "id": "niko233.voiceindicators",
+  "name": "语音提示",
+  "author": "Local",
+  "version": "1.0.1",
+  "description": "纯客户端语音提示模组。在屏幕左侧显示正在说话的远端玩家与实时音量，并在远端老师名字隐藏时于其头顶显示独立音量图标；学生名字可见时沿用原版显示，老师视角始终不显示学生头顶音量图标。",
+  "apiVersion": 1,
+  "assembly": "VoiceIndicators.dll",
+  "entryType": "VoiceIndicators.Entry",
+  "tags": [
+    "Multiplayer",
+    "UI"
+  ],
+  "affectsNetworkMessages": false
+}

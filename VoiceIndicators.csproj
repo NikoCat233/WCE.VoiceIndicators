@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>10.0</LangVersion>
+    <AssemblyName>VoiceIndicators</AssemblyName>
+    <RootNamespace>VoiceIndicators</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GameDir Condition="'$(GameDir)' == ''">D:\Program Files (x86)\Steam\steamapps\common\Worst Class Ever</GameDir>
+    <ManagedDir>$(GameDir)\Worst Class Ever_Data\Managed</ManagedDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <GameAssembly Include="0Harmony;Assembly-CSharp;UnityEngine.CoreModule;UnityEngine.TextRenderingModule;UnityEngine.UI;UnityEngine.UIModule;Unity.TextMeshPro;WorstClassEver.ModAPI" />
+    <Reference Include="@(GameAssembly->'$(ManagedDir)\%(Identity).dll')">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="LocateGame" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(ManagedDir)\WorstClassEver.ModAPI.dll')" Text="Set GameDir to the Worst Class Ever installation directory." />
+  </Target>
+  <Target Name="PackageMod" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath);$(MSBuildProjectDirectory)\mod.json" DestinationFolder="$(TargetDir)package\VoiceIndicators" />
+  </Target>
+</Project>
